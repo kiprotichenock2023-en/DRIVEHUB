@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMW X6 | DRIVEHUB</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header>
+        <div class="logo">DRIVE<span>HUB</span></div>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/#cars">Browse Cars</a>
+            <a href="/#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section class="about details-page">
+        <div class="about-content">
+            <p>DRIVEHUB VEHICLE DETAILS</p>
+            <h2>BMW X6</h2>
+
+            <img src="{{ url_for('static', filename='images/BMW X6.jpg') }}"
+                 alt="BMW X6"
+                 style="width:100%; max-width:650px; border-radius:12px;">
+
+            <h2>KSh 8,500,000</h2>
+
+            <p>Luxury SUV | Automatic</p>
+           <h3>VEHICLE SPECIFICATIONS</h3>
+
+<p>Vehicle Type: Luxury Sports Activity Coupe (SUV)</p>
+<p>Engine: 2.0l Turbocharged</p>
+<p>Transmission: Automatic</p>
+<p>Fuel Type: Petrol </p>
+<p>Drive Type: xDrive All-Wheel Drive</p>
+
+            <a href="https://wa.me/254717854648?text=Hello%20DRIVEHUB,%20I%20am%20interested%20in%20the%20BMW%20X6."
+               target="_blank">
+               ENQUIRE ABOUT THIS CAR
+            </a>
+            <a href="/#cars" class="details-btn">BACK TO CARS</a>
+        </div>
+    </section>
+
+</body>
+</html>
