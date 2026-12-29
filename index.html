@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRIVEHUB | Premium Cars</title>
+    <meta name="description" content="Discover premium BMW,Mercedes-Benz, Range Rover and other Luxury vehcles at DRIVEHUB.Find your perfect drive.">
+   <link rel="shortcut icon" href="/static/images/drivehub-icon.jpg?v=2" type="image/jpeg">
+    <link rel="stylesheet" href="{{url_for('static',filename='css/style.css')}}">
+</head>
+<body>
+
+    <header>
+        <div class="logo">DRIVE<span>HUB</span></div>
+        <nav>
+            <a href="/">Home</a>
+            <a href="#cars">Browse Cars</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+            <a href="#reviews">reviews</a>
+        </nav>
+    </header>
+    <section class="hero">
+        <video autoplay muted playsinline class="hero-video">
+            <source src="{{url_for('static',filename='videos/car-drive.mp4')}}" type="video/mp4">
+        </video>
+        <div class="hero-content">
+            <h1>FIND YOUR<br>PERFECT DRIVE.<h1>
+                <p> Discover exceptional cars. Experience extraordinary driving.</p>
+                <a href="#cars" class="hero-btn">EXPLORE CARS</a>
+            </div>
+        </section>
+<section class="cars" id="cars">
+
+    <div class="section-title">
+        <p>OUR COLLECTION</p>
+        <h2>EXPLORE OUR CARS</h2>
+        <p class="car-count">3 PREMIUM VEHICLES AVAILABLE</p>
+        <span>Discover exceptional vehicles.</span>
+    </div>
+
+<div class="car-search">
+    <input type="text" id="carSearch" placeholder="Search for a car...">
+</div>
+
+    <div class="car-container">
+
+        <div class="car-card">
+            <img src="{{ url_for('static', filename='images/BMW X6.jpg') }}" alt="BMW X6">
+
+            <div class="car-info">
+                <span class="car-status">AVAILABLE</span>
+                <h3>BMW X6</h3>
+                <p>Luxury SUV | Automatic</p>
+                <h4>KSh 8,500,000</h4>
+                <a href="/bmw" class="details-btn">VIEW DETAILS</a>
+              <a href="https://wa.me/254717854648?text=Hello%20DRIVEHUB,%20I%20am%20interested%20in%20the%20BMW%20X6."
+   target="_blank">ENQUIRE NOW</a>
+            </div>
+        </div>
+
+        <div class="car-card">
+            <img src="{{ url_for('static', filename='images/Range Rover Sport SVR.jpg') }}" alt="Range Rover Sport SVR">
+
+            <div class="car-info">
+                <span class="car-status">AVAILABLE</span>
+                <h3>Range Rover Sport SVR</h3>
+                <p>Performance SUV | Automatic</p>
+                <h4>KSh 12,000,000</h4>
+                <a href="/range-rover" class="details-btn">VIEW DETAILS</a>
+                 <a href="https://wa.me/254717854648?text=Hello%20DRIVEHUB,%20I%20am%20interested%20in%20the%20Range%20Rover%20Sport%20SVR."
+   target="_blank">ENQUIRE NOW</a>
+            </div>
+        </div>
+
+        <div class="car-card">
+            <img src="{{ url_for('static', filename='images/Mercedes.jpg') }}" alt="Mercedes-Benz">
+
+            <div class="car-info">
+                <span class="car-status">AVAILABLE</span>
+                <h3>Mercedes-Benz</h3>
+                <p>Luxury Vehicle | Automatic</p>
+                <h4>KSh 9,500,000</h4>
+                <a href="/mercedes" class="details-btn">VIEW DETAILS</a>
+                 <a href="https://wa.me/254717854648?text=Hello%20DRIVEHUB,%20I%20am%20interested%20in%20the%20Mercedes-Benz."
+   target="_blank">ENQUIRE NOW</a>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+<!-- ABOUT SECTION -->
+
+<section class="about" id="about">
+
+    <div class="about-content">
+
+        <p>WHO WE ARE</p>
+
+        <h2>DRIVING YOUR DREAMS FORWARD.</h2>
+
+        <p>
+            At DRIVEHUB, we bring you a collection of
+            exceptional vehicles. From luxury SUVs to
+            premium performance cars, find the perfect
+            vehicle for your lifestyle.
+        </p>
+
+        <a href="#cars">EXPLORE OUR COLLECTION</a>
+
+    </div>
+
+</section>
+<!-- CONTACT SECTION -->
+<section id="reviews">
+    <div class="about-content">
+        <p>WHAT OUR CUSTOMERS SAY</p>
+        <h2>CUSTOMER REVIEWS</h2>
+
+        {% if reviews %}
+            {% for review in reviews %}
+                <div class="review-card">
+                    <h3>{{ review['customer_name'] }}</h3>
+                    <p>{{ review['review'] }}</p>
+                    <p>Rating: {{ '★' * review['rating'] }}</p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>Customer reviews will appear here.</p>
+        {% endif %}
+
+        <div class="review-card"
+        onclick="document.getElementById('review-form').style.display='block'; document.getElementById('review-form').scrollIntoView({behavior:'smooth'});">
+            <h3>Customer Feedback</h3>
+            <p>Click here to leave a review.</p>
+        </div>
+    </div>
+</section>
+
+<!-- REVIEW FORM -->
+<section id="review-form">
+    <div class="about-content">
+        <h2>LEAVE A REVIEW</h2>
+         <form action="/submit-review" method="POST">
+        <div class="rating">
+    <p>Rate your experience</p>
+    <select id="rating" name="rating" required>
+        <option value="">Choose a rating</option>
+        <option value="5">★★★★★ - Excellent</option>
+        <option value="4">★★★★ - Very Good</option>
+        <option value="3">★★★ - Good</option>
+        <option value="2">★★ - Fair</option>
+        <option value="1">★ - Poor</option>
+    </select>
+</div>
+
+        <form action="/submit-review" method="POST">
+    <input type="text" name="customer_name"
+           placeholder="Your Name" required>
+
+    <textarea name="review"
+              placeholder="Write your review..." required></textarea>
+
+    <button type="submit">SUBMIT REVIEW</button>
+</form>
+    </div>
+</section>
+
+<section class="contact" id="contact">
+
+    <p>GET IN TOUCH</p>
+
+    <h2>READY TO FIND YOUR NEXT CAR?</h2>
+
+    <p>
+        Our team is ready to help you find
+        the perfect vehicle.
+    </p>
+
+    <a href="https://wa.me/254717854648?text=Hello%20DRIVEHUB,%201%20am%20intereted%20in%20one%"
+       target="_blank"
+       class="contact-btn">
+       CONTACT US ON WHATSAPP
+    </a>
+
+</section>
+<!-- FOOTER-->
+<footer>
+    <div class="logo">DRIVE<span>HUB</span></div>
+    <p>Premium cars. Exceptional driving.</p>
+    <p>&copy; 2026 DRIVEHUB. All rights reserved.</p>
+    <a href="/admin-login" style="color:#d4af37;
+    text-decoration:none;">
+    Admin login
+</a>
+</footer>
+<button id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+    ↑
+</button>
+<script src="{{url_for('static', filename='js/script.js')}}"></script>
+<a href="https://wa.me/254717854648"
+   class="whatsapp-float"
+   target="_blank">
+   WHATSAPP
+</a>
+</body>
+</html>
